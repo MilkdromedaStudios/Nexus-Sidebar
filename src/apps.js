@@ -145,7 +145,28 @@ document.addEventListener('nexus:ready', () => {
       const s = document.createElement('small'); s.textContent = x.name; b.append(s);
       b.onclick = () => N.activate(x, String(x.id).startsWith('site-')); apps.append(b);
     });
-    N.body.append(hero, search, cards, qa, apps);
+    const digitbox = document.createElement('section');
+    digitbox.className = 'nexus-digitbox-launchpad';
+    const heading = document.createElement('h2');
+    heading.textContent = 'DigitBox gaming';
+    digitbox.append(heading);
+    const shortcuts = document.createElement('div');
+    shortcuts.className = 'nexus-quick';
+    for (const [symbol, label, path] of [
+      ['▶','Games','/games'],['◇','Minecraft','/projects/minecraft'],
+      ['▣','Save Vault','/saves'],['✦','AI help','/ai'],
+      ['▷','Videos','/videos'],['▦','All apps','/misc']
+    ]) {
+      const button = document.createElement('button');
+      const icon = document.createElement('b'); icon.textContent = symbol;
+      const text = document.createElement('small'); text.textContent = label;
+      button.append(icon, text);
+      button.title = 'Open DigitBox ' + label + ' in a new tab';
+      button.onclick = () => N.msg({type:'nexus:open-tab',url:'https://digitbox.dev'+path});
+      shortcuts.append(button);
+    }
+    digitbox.append(shortcuts);
+    N.body.append(hero, search, digitbox, cards, qa, apps);
   }
 
   async function renderHistory() {
